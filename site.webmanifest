@@ -4,8 +4,8 @@
   "description": "Software Engineer portfolio — full-stack, mobile, and REST API development.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#08090B",
-  "theme_color": "#08090B",
+  "background_color": "#F7F7F5",
+  "theme_color": "#F7F7F5",
   "lang": "en",
   "icons": [
     {

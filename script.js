@@ -155,12 +155,16 @@
   function initTheme() {
     const root = document.documentElement;
     const toggle = $("#themeToggle");
+    const themeMeta = $("#themeColorMeta");
     if (!toggle) return;
 
     const sync = () => {
       const isLight = root.getAttribute("data-theme") === "light";
       toggle.setAttribute("aria-pressed", String(isLight));
       toggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+      if (themeMeta) {
+        themeMeta.setAttribute("content", isLight ? "#F7F7F5" : "#08090B");
+      }
     };
 
     sync();
@@ -169,7 +173,7 @@
       const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
       root.setAttribute("data-theme", next);
       try {
-        localStorage.setItem("theme", next);
+        localStorage.setItem("mn_theme", next);
       } catch (_) {}
       sync();
     });
@@ -188,6 +192,7 @@
       hamburger?.classList.remove("is-open");
       hamburger?.setAttribute("aria-expanded", "false");
       hamburger?.setAttribute("aria-label", "Open menu");
+      document.body.classList.remove("menu-open");
     };
 
     hamburger?.addEventListener("click", () => {
@@ -196,6 +201,7 @@
       hamburger.classList.toggle("is-open", open);
       hamburger.setAttribute("aria-expanded", String(open));
       hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("menu-open", open);
     });
 
     $$(".nav-link").forEach((link) => {
