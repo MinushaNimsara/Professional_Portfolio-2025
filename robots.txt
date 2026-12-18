@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://minushanimsara.github.io/Professional_Portfolio-2025/sitemap.xml

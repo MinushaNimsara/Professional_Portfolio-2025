@@ -1,459 +1,609 @@
-// ====================================
-// GSAP ScrollTrigger Setup (must register before use)
-// ====================================
-gsap.registerPlugin(ScrollTrigger);
+(() => {
+  "use strict";
 
-// ====================================
-// Lenis Smooth Scroll
-// ====================================
-const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-});
+  const GITHUB_USER = "MinushaNimsara";
+  const GITHUB_API = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`;
+  const CACHE_KEY = "mn_github_repos_v1";
+  const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
+  const EMAIL = "minushanimsara37@gmail.com";
 
-// Connect Lenis to GSAP ScrollTrigger
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time) => lenis.raf(time * 1000));
-gsap.ticker.lagSmoothing(0);
-
-// ====================================
-// Preloader
-// ====================================
-window.addEventListener('load', () => {
-    const preloader = document.getElementById('preloader');
-    setTimeout(() => {
-        preloader.classList.add('hidden');
-        // Start hero animations after preloader
-        animateHero();
-    }, 1800);
-});
-
-// ====================================
-// Custom Cursor
-// ====================================
-const cursorDot = document.getElementById('cursorDot');
-const cursorOutline = document.getElementById('cursorOutline');
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-if (!isTouchDevice && cursorDot && cursorOutline) {
-    let mouseX = 0, mouseY = 0;
-    let outlineX = 0, outlineY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorDot.style.left = mouseX + 'px';
-        cursorDot.style.top = mouseY + 'px';
-    });
-
-    // Smooth follow for outline
-    function animateCursor() {
-        outlineX += (mouseX - outlineX) * 0.15;
-        outlineY += (mouseY - outlineY) * 0.15;
-        cursorOutline.style.left = outlineX + 'px';
-        cursorOutline.style.top = outlineY + 'px';
-        requestAnimationFrame(animateCursor);
+  const FALLBACK_REPOS = [
+    {
+      name: "stock-tracker",
+      description: "A4 Format Stock Management System",
+      html_url: "https://github.com/MinushaNimsara/stock-tracker",
+      language: "Python",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2026-03-10T07:58:35Z"
+    },
+    {
+      name: "LifeMate_ai",
+      description: "Android task manager and mood journal",
+      html_url: "https://github.com/MinushaNimsara/LifeMate_ai",
+      language: "Kotlin",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2026-01-01T00:00:00Z"
+    },
+    {
+      name: "MegaCityCabSystem",
+      description: "Online vehicle reservation system",
+      html_url: "https://github.com/MinushaNimsara/MegaCityCabSystem",
+      language: "Java",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2025-03-13T01:31:11Z"
+    },
+    {
+      name: "The-Safari-Beyond-Website",
+      description: "Tourist safari vehicle management system",
+      html_url: "https://github.com/MinushaNimsara/The-Safari-Beyond-Website",
+      language: "PHP",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2025-07-17T10:16:14Z"
+    },
+    {
+      name: "TechFix",
+      description: "Computer shop inventory and sales tooling",
+      html_url: "https://github.com/MinushaNimsara/TechFix",
+      language: "Java",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2025-01-01T00:00:00Z"
+    },
+    {
+      name: "AeroFit",
+      description: "Front-end fitness product experience",
+      html_url: "https://github.com/MinushaNimsara/AeroFit",
+      language: "JavaScript",
+      stargazers_count: 0,
+      forks_count: 0,
+      updated_at: "2025-01-01T00:00:00Z"
     }
-    animateCursor();
+  ];
 
-    // Hover effect on interactive elements
-    const hoverTargets = document.querySelectorAll('a, button, .magnetic, .skill-tag, .project-card, .github-card');
-    hoverTargets.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursorDot.classList.add('hover');
-            cursorOutline.classList.add('hover');
-        });
-        el.addEventListener('mouseleave', () => {
-            cursorDot.classList.remove('hover');
-            cursorOutline.classList.remove('hover');
-        });
-    });
-} else {
-    if (cursorDot) cursorDot.style.display = 'none';
-    if (cursorOutline) cursorOutline.style.display = 'none';
-}
+  const LANGUAGE_COLORS = {
+    JavaScript: "#f1e05a",
+    TypeScript: "#3178c6",
+    Python: "#3572a5",
+    Java: "#b07219",
+    Kotlin: "#a97bff",
+    PHP: "#4f5d95",
+    HTML: "#e34c26",
+    CSS: "#563d7c",
+    Dart: "#00b4ab",
+    Shell: "#89e051"
+  };
 
-// ====================================
-// Theme Toggle
-// ====================================
-const themeToggle = document.getElementById('themeToggle');
-const themeIcon = document.getElementById('themeIcon');
-const currentTheme = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', currentTheme);
-updateThemeIcon(currentTheme);
+  const PROJECT_DETAILS = {
+    "stock-tracker": {
+      kicker: "01 — Featured Project",
+      title: "Stock Tracker",
+      summary:
+        "Inventory management interface and REST API for tracking department-level A4 paper usage.",
+      tech: ["React", "FastAPI"],
+      points: [
+        "Department-level A4 paper usage tracking by date.",
+        "Administrator-only editing controls.",
+        "Monthly reporting that packages CSV files into a ZIP download."
+      ],
+      github: "https://github.com/MinushaNimsara/stock-tracker"
+    },
+    lifemate: {
+      kicker: "02 — Featured Project",
+      title: "LifeMate",
+      summary:
+        "Android task management and mood journaling application with local-first persistence.",
+      tech: ["Kotlin", "Jetpack Compose", "Room"],
+      points: [
+        "Task manager and mood journal built with Jetpack Compose.",
+        "Local persistence with Room.",
+        "Reactive pending and completed task lists using Kotlin Flow."
+      ],
+      github: "https://github.com/MinushaNimsara/LifeMate_ai"
+    },
+    megacitycab: {
+      kicker: "03 — Featured Project",
+      title: "MegaCityCab",
+      summary:
+        "Vehicle reservation system with booking management, tracking, and payment functionality.",
+      tech: ["Java", "Spring Boot", "MySQL"],
+      points: [
+        "Booking management for vehicle reservations.",
+        "Tracking and payment functionality.",
+        "Backed by Java, Spring Boot, and MySQL."
+      ],
+      github: "https://github.com/MinushaNimsara/MegaCityCabSystem"
+    },
+    safari: {
+      kicker: "04 — Featured Project",
+      title: "The Safari Beyond",
+      summary:
+        "Travel and safari reservation website with booking and payment integration.",
+      tech: ["PHP", "JavaScript", "MySQL"],
+      points: [
+        "User-facing booking interface for safari and travel reservations.",
+        "Payment integration on the reservation flow.",
+        "Built with PHP, JavaScript, and MySQL."
+      ],
+      github: "https://github.com/MinushaNimsara/The-Safari-Beyond-Website"
+    }
+  };
 
-themeToggle.addEventListener('click', () => {
-    const theme = document.documentElement.getAttribute('data-theme');
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
-});
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-function updateThemeIcon(theme) {
-    themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-}
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-// ====================================
-// Typed.js
-// ====================================
-document.addEventListener('DOMContentLoaded', () => {
-    new Typed('#typed-text', {
-        strings: ['Software Engineer', 'Full-Stack Developer', 'Mobile App Developer', 'AI Enthusiast'],
-        typeSpeed: 80, backSpeed: 40, backDelay: 2000,
-        loop: true, showCursor: true, cursorChar: '|'
-    });
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
-    // Dynamic Year
-    const yearSpan = document.getElementById('currentYear');
-    if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+  function setYear() {
+    const el = $("#currentYear");
+    if (el) el.textContent = String(new Date().getFullYear());
+  }
 
-    // Fetch GitHub repos
-    fetchGitHubRepos();
-});
+  function initTheme() {
+    const root = document.documentElement;
+    const toggle = $("#themeToggle");
+    if (!toggle) return;
 
-// ====================================
-// Mobile Navigation
-// ====================================
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('navLinks');
-
-hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    hamburger.classList.toggle('active');
-});
-
-document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        hamburger.classList.remove('active');
-    });
-});
-
-// ====================================
-// Navbar Scroll Effect
-// ====================================
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-// ====================================
-// Scroll to Top
-// ====================================
-const scrollTopBtn = document.getElementById('scrollTop');
-window.addEventListener('scroll', () => {
-    scrollTopBtn.classList.toggle('active', window.scrollY > 400);
-});
-scrollTopBtn.addEventListener('click', () => {
-    lenis.scrollTo(0, { duration: 1.5 });
-});
-
-// ====================================
-// Smooth Scroll for Anchor Links
-// ====================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.querySelector(anchor.getAttribute('href'));
-        if (target) {
-            lenis.scrollTo(target, { offset: -70, duration: 1.2 });
-        }
-    });
-});
-
-// ====================================
-// Active Nav Link on Scroll
-// ====================================
-const sections = document.querySelectorAll('section[id]');
-function updateActiveNav() {
-    const scrollY = window.pageYOffset + 150;
-    sections.forEach(section => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-        const link = document.querySelector(`.nav-link[href="#${id}"]`);
-        if (link) {
-            link.classList.toggle('active', scrollY >= top && scrollY < top + height);
-        }
-    });
-}
-window.addEventListener('scroll', updateActiveNav);
-
-// ====================================
-// GSAP Animations
-// ====================================
-function animateHero() {
-    const heroEls = document.querySelectorAll('.hero .reveal-up, .hero-greeting, .name-line, .hero-role, .hero-desc, .hero-cta, .hero-socials, .hero-image-wrapper, .scroll-indicator');
-    // Set initial state only via JS so content is visible if GSAP fails
-    gsap.set(heroEls, { opacity: 0, y: 30 });
-    gsap.set('.hero-image-wrapper', { opacity: 0, scale: 0.85 });
-
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.to('.hero-greeting', { y: 0, opacity: 1, duration: 0.8 })
-      .to('.name-line', { y: 0, opacity: 1, duration: 0.8, stagger: 0.15 }, '-=0.4')
-      .to('.hero-role', { y: 0, opacity: 1, duration: 0.6 }, '-=0.3')
-      .to('.hero-desc', { y: 0, opacity: 1, duration: 0.6 }, '-=0.3')
-      .to('.hero-cta', { y: 0, opacity: 1, duration: 0.6 }, '-=0.3')
-      .to('.hero-socials', { y: 0, opacity: 1, duration: 0.5 }, '-=0.2')
-      .to('.hero-image-wrapper', { scale: 1, opacity: 1, duration: 1, ease: 'back.out(1.5)' }, '-=0.8')
-      .to('.scroll-indicator', { y: 0, opacity: 1, duration: 0.5 }, '-=0.3');
-}
-
-// Reveal animations for sections — use 'to' with gsap.set for initial state
-gsap.utils.toArray('.reveal-up').forEach(el => {
-    if (el.closest('.hero')) return;
-
-    gsap.set(el, { opacity: 0, y: 40 });
-    gsap.to(el, {
-        scrollTrigger: {
-            trigger: el,
-            start: 'top 88%',
-            toggleActions: 'play none none none',
-        },
-        y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-    });
-});
-
-// Stagger skill tags
-gsap.utils.toArray('.skill-category').forEach(cat => {
-    const tags = cat.querySelectorAll('.skill-tag');
-    gsap.set(tags, { opacity: 0, y: 15 });
-    ScrollTrigger.create({
-        trigger: cat,
-        start: 'top 85%',
-        onEnter: () => {
-            gsap.to(tags, { y: 0, opacity: 1, duration: 0.4, stagger: 0.04, ease: 'power2.out' });
-        },
-        once: true,
-    });
-});
-
-// Stagger project cards
-const projectCards = document.querySelectorAll('.project-card');
-if (projectCards.length) {
-    gsap.set(projectCards, { opacity: 0, y: 50 });
-    ScrollTrigger.create({
-        trigger: '.projects-grid',
-        start: 'top 85%',
-        onEnter: () => {
-            gsap.to(projectCards, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
-        },
-        once: true,
-    });
-}
-
-// Timeline items
-const timelineItems = document.querySelectorAll('.timeline-item');
-if (timelineItems.length) {
-    gsap.set(timelineItems, { opacity: 0, x: -30 });
-    ScrollTrigger.create({
-        trigger: '.timeline',
-        start: 'top 80%',
-        onEnter: () => {
-            gsap.to(timelineItems, { x: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: 'power3.out' });
-        },
-        once: true,
-    });
-}
-
-// Contact cards
-const contactCards = document.querySelectorAll('.contact-card');
-if (contactCards.length) {
-    gsap.set(contactCards, { opacity: 0, x: -20 });
-    ScrollTrigger.create({
-        trigger: '.contact-details',
-        start: 'top 85%',
-        onEnter: () => {
-            gsap.to(contactCards, { x: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power2.out' });
-        },
-        once: true,
-    });
-}
-
-// Fallback: if animations haven't fired after 5 seconds, make everything visible
-setTimeout(() => {
-    document.querySelectorAll('.reveal-up, .skill-tag, .project-card, .timeline-item, .contact-card').forEach(el => {
-        if (parseFloat(getComputedStyle(el).opacity) < 0.1) {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-        }
-    });
-}, 5000);
-
-// Stat cards counter
-const statsSection = document.querySelector('.about-stats');
-if (statsSection) {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                document.querySelectorAll('.counter').forEach(counter => {
-                    const target = +counter.getAttribute('data-target');
-                    const animate = () => {
-                        const current = +counter.innerText;
-                        const increment = target / 60;
-                        if (current < target) {
-                            counter.innerText = Math.ceil(current + increment);
-                            requestAnimationFrame(animate);
-                        } else {
-                            counter.innerText = target + '+';
-                        }
-                    };
-                    animate();
-                });
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-    observer.observe(statsSection);
-}
-
-// ====================================
-// Magnetic Effect (Desktop only)
-// ====================================
-if (!isTouchDevice) {
-    document.querySelectorAll('.magnetic').forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            gsap.to(el, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: 'power2.out' });
-        });
-        el.addEventListener('mouseleave', () => {
-            gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' });
-        });
-    });
-}
-
-// ====================================
-// Contact Form
-// ====================================
-const contactForm = document.getElementById('contactForm');
-const formStatus = document.getElementById('formStatus');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const submitBtn = contactForm.querySelector('.submit-btn');
-        const btnText = submitBtn.querySelector('span');
-        const originalText = btnText.textContent;
-
-        submitBtn.classList.add('loading');
-        btnText.textContent = 'Sending...';
-        formStatus.style.display = 'none';
-
-        try {
-            const response = await fetch(contactForm.action, {
-                method: 'POST', body: new FormData(contactForm),
-                headers: { 'Accept': 'application/json' }
-            });
-
-            submitBtn.classList.remove('loading');
-            btnText.textContent = originalText;
-
-            if (response.ok) {
-                formStatus.className = 'form-status success';
-                formStatus.textContent = '✓ Message sent! I\'ll get back to you soon.';
-                formStatus.style.display = 'block';
-                contactForm.reset();
-                setTimeout(() => { formStatus.style.display = 'none'; }, 5000);
-            } else {
-                formStatus.className = 'form-status error';
-                formStatus.textContent = '✗ Something went wrong. Please try again.';
-                formStatus.style.display = 'block';
-            }
-        } catch {
-            submitBtn.classList.remove('loading');
-            btnText.textContent = originalText;
-            formStatus.className = 'form-status error';
-            formStatus.textContent = '✗ Network error. Check your connection.';
-            formStatus.style.display = 'block';
-        }
-    });
-}
-
-// ====================================
-// GitHub Repositories
-// ====================================
-async function fetchGitHubRepos() {
-    const grid = document.getElementById('githubGrid');
-    const loading = document.getElementById('githubLoading');
-    const errorEl = document.getElementById('githubError');
-    if (!grid) return;
-
-    const langColors = {
-        'JavaScript': '#f1e05a', 'TypeScript': '#3178c6', 'Python': '#3572A5',
-        'Java': '#b07219', 'C++': '#f34b7d', 'C#': '#178600', 'HTML': '#e34c26',
-        'CSS': '#563d7c', 'PHP': '#4F5D95', 'Dart': '#00B4AB', 'Kotlin': '#A97BFF',
-        'Swift': '#F05138', 'Ruby': '#701516', 'Go': '#00ADD8', 'Shell': '#89e051',
-        'Jupyter Notebook': '#DA5B0B', 'Vue': '#41b883', 'SCSS': '#c6538c',
+    const sync = () => {
+      const isLight = root.getAttribute("data-theme") === "light";
+      toggle.setAttribute("aria-pressed", String(isLight));
+      toggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
     };
 
-    try {
-        const res = await fetch('https://api.github.com/users/MinushaNimsara/repos?sort=updated&per_page=30');
-        if (!res.ok) throw new Error(res.status);
-        const repos = await res.json();
+    sync();
 
-        const filtered = repos
-            .filter(r => !r.fork && r.name !== 'MinushaNimsara')
-            .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+    toggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (_) {}
+      sync();
+    });
+  }
 
-        if (loading) loading.remove();
+  function initNavigation() {
+    const navbar = $("#navbar");
+    const links = $("#navLinks");
+    const hamburger = $("#hamburger");
+    const scrollTop = $("#scrollTop");
+    const progress = $("#scrollProgress");
+    const sections = $$("main section[id]");
 
-        if (!filtered.length) {
-            grid.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:2rem;">No repositories found.</p>';
-            return;
-        }
+    const closeMenu = () => {
+      links?.classList.remove("is-open");
+      hamburger?.classList.remove("is-open");
+      hamburger?.setAttribute("aria-expanded", "false");
+      hamburger?.setAttribute("aria-label", "Open menu");
+    };
 
-        filtered.forEach((repo, i) => {
-            const color = langColors[repo.language] || '#8b949e';
-            const desc = repo.description || 'No description available.';
-            const date = new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    hamburger?.addEventListener("click", () => {
+      const open = !links?.classList.contains("is-open");
+      links?.classList.toggle("is-open", open);
+      hamburger.classList.toggle("is-open", open);
+      hamburger.setAttribute("aria-expanded", String(open));
+      hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
 
-            const card = document.createElement('div');
-            card.className = 'github-card';
-            card.innerHTML = `
-                <div class="github-card-header">
-                    <i class="fas fa-code-branch"></i>
-                    <h3 title="${repo.name}">${repo.name}</h3>
-                </div>
-                <p class="github-card-desc">${desc}</p>
-                <div class="github-card-meta">
-                    ${repo.language ? `<span><span class="github-lang-dot" style="background:${color}"></span>${repo.language}</span>` : ''}
-                    <span><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
-                    <span><i class="fas fa-code-branch"></i> ${repo.forks_count}</span>
-                    <span><i class="fas fa-clock"></i> ${date}</span>
-                </div>
-                <a href="${repo.html_url}" target="_blank" class="github-card-link">
-                    View Repo <i class="fas fa-arrow-right"></i>
-                </a>
-            `;
-            grid.appendChild(card);
-        });
+    $$(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => closeMenu());
+    });
 
-        // Animate new cards safely
-        const ghCards = document.querySelectorAll('.github-card');
-        gsap.set(ghCards, { opacity: 0, y: 30 });
-        ScrollTrigger.create({
-            trigger: '.github-grid',
-            start: 'top 88%',
-            onEnter: () => {
-                gsap.to(ghCards, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' });
-            },
-            once: true,
-        });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
 
-        ScrollTrigger.refresh();
-    } catch (err) {
-        console.error('GitHub fetch failed:', err);
-        if (loading) loading.remove();
-        if (errorEl) errorEl.style.display = 'block';
+    document.addEventListener("click", (event) => {
+      if (!links?.classList.contains("is-open")) return;
+      if (links.contains(event.target) || hamburger?.contains(event.target)) return;
+      closeMenu();
+    });
+
+    const onScroll = () => {
+      const y = window.scrollY || window.pageYOffset;
+      navbar?.classList.toggle("is-scrolled", y > 12);
+      scrollTop?.classList.toggle("is-visible", y > 500);
+
+      if (progress) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? (y / max) * 100 : 0;
+        progress.style.width = `${Math.min(100, Math.max(0, ratio))}%`;
+      }
+
+      let current = "home";
+      for (const section of sections) {
+        const top = section.offsetTop - 140;
+        if (y >= top) current = section.id;
+      }
+
+      $$(".nav-link").forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.section === current);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    scrollTop?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    $$('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        event.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 88;
+        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+  }
+
+  function initReveals() {
+    const nodes = $$("[data-reveal]");
+    if (!nodes.length) return;
+
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+      return;
     }
-}
 
-// ====================================
-// Console Easter Egg
-// ====================================
-console.log('%c👋 Hello Developer!', 'font-size: 20px; color: #6366f1; font-weight: bold;');
-console.log('%cPortfolio built with Lenis + GSAP + ❤️', 'font-size: 14px; color: #a855f7;');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    nodes.forEach((node, index) => {
+      if (node.closest(".hero")) {
+        node.style.transitionDelay = `${Math.min(index * 70, 420)}ms`;
+      }
+      observer.observe(node);
+    });
+
+    // Safety: never leave content invisible
+    window.setTimeout(() => {
+      nodes.forEach((node) => node.classList.add("is-visible"));
+    }, 2500);
+  }
+
+  function initFilters() {
+    const buttons = $$(".filter-btn");
+    const cards = $$(".project-feature");
+    if (!buttons.length) return;
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter || "all";
+        buttons.forEach((btn) => {
+          const active = btn === button;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        cards.forEach((card) => {
+          const categories = (card.dataset.categories || "").split(/\s+/);
+          const show = filter === "all" || categories.includes(filter);
+          card.classList.toggle("is-hidden", !show);
+        });
+      });
+    });
+  }
+
+  function initModal() {
+    const modal = $("#projectModal");
+    if (!modal) return;
+
+    const panel = $(".modal-panel", modal);
+    const title = $("#modalTitle");
+    const kicker = $("#modalKicker");
+    const summary = $("#modalSummary");
+    const tech = $("#modalTech");
+    const body = $("#modalBody");
+    const actions = $("#modalActions");
+    let lastFocus = null;
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      lastFocus?.focus?.();
+    };
+
+    const open = (id) => {
+      const data = PROJECT_DETAILS[id];
+      if (!data) return;
+      lastFocus = document.activeElement;
+      kicker.textContent = data.kicker;
+      title.textContent = data.title;
+      summary.textContent = data.summary;
+      tech.innerHTML = data.tech.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+      body.innerHTML = `<ul>${data.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul>`;
+      actions.innerHTML = `<a class="btn btn-secondary" href="${escapeHtml(data.github)}" target="_blank" rel="noopener noreferrer">View on GitHub</a>`;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      panel?.focus();
+    };
+
+    $$("[data-open-project]").forEach((trigger) => {
+      trigger.addEventListener("click", () => open(trigger.dataset.openProject));
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target.matches("[data-close-modal]")) close();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) close();
+    });
+  }
+
+  function initCopyEmail() {
+    $$("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy || EMAIL;
+        try {
+          await navigator.clipboard.writeText(value);
+          const previous = button.textContent;
+          button.textContent = "Copied";
+          window.setTimeout(() => {
+            button.textContent = previous || "Copy";
+          }, 1600);
+        } catch (_) {
+          button.textContent = "Failed";
+          window.setTimeout(() => {
+            button.textContent = "Copy";
+          }, 1600);
+        }
+      });
+    });
+  }
+
+  function initContactForm() {
+    const form = $("#contactForm");
+    const status = $("#formStatus");
+    const submitBtn = $("#submitBtn");
+    if (!form || !status || !submitBtn) return;
+
+    const setStatus = (message, type) => {
+      status.textContent = message;
+      status.classList.remove("is-success", "is-error");
+      if (type) status.classList.add(type);
+    };
+
+    const validate = () => {
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim();
+      const message = form.message.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!name || !email || !subject || !message) {
+        setStatus("Please complete all fields before sending.", "is-error");
+        return false;
+      }
+      if (!emailOk) {
+        setStatus("Enter a valid email address.", "is-error");
+        return false;
+      }
+      if (form._gotcha && form._gotcha.value) {
+        setStatus("Unable to send message.", "is-error");
+        return false;
+      }
+      return true;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!validate()) return;
+
+      submitBtn.classList.add("is-loading");
+      submitBtn.disabled = true;
+      const label = $(".btn-label", submitBtn);
+      const previous = label?.textContent;
+      if (label) label.textContent = "Sending...";
+      setStatus("Sending your message...", null);
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          form.reset();
+          setStatus("Message sent. I will get back to you soon.", "is-success");
+        } else {
+          setStatus("Something went wrong. Please email me directly instead.", "is-error");
+        }
+      } catch (_) {
+        setStatus("Network error. Please email minushanimsara37@gmail.com.", "is-error");
+      } finally {
+        submitBtn.classList.remove("is-loading");
+        submitBtn.disabled = false;
+        if (label) label.textContent = previous || "Send Message";
+      }
+    });
+  }
+
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed?.timestamp || !Array.isArray(parsed.data)) return null;
+      if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null;
+      return parsed.data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeCache(data) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), data }));
+    } catch (_) {}
+  }
+
+  function prioritizeRepos(repos) {
+    const priority = [
+      "stock-tracker",
+      "LifeMate_ai",
+      "MegaCityCabSystem",
+      "The-Safari-Beyond-Website",
+      "TechFix",
+      "Emplloyee-management-system",
+      "The-Gallery-Cafe-Website",
+      "AeroFit"
+    ];
+
+    return [...repos].sort((a, b) => {
+      const ai = priority.indexOf(a.name);
+      const bi = priority.indexOf(b.name);
+      const av = ai === -1 ? 999 : ai;
+      const bv = bi === -1 ? 999 : bi;
+      if (av !== bv) return av - bv;
+      return new Date(b.updated_at) - new Date(a.updated_at);
+    });
+  }
+
+  function renderRepos(repos, note) {
+    const grid = $("#githubGrid");
+    const status = $("#githubStatus");
+    if (!grid) return;
+
+    const filtered = prioritizeRepos(
+      repos.filter((repo) => !repo.fork && repo.name !== GITHUB_USER)
+    ).slice(0, 6);
+
+    if (!filtered.length) {
+      grid.innerHTML = "";
+      if (status) {
+        status.hidden = false;
+        status.textContent = "No public repositories available right now.";
+      }
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map((repo) => {
+        const language = repo.language || "Other";
+        const color = LANGUAGE_COLORS[language] || "#8b949e";
+        const updated = repo.updated_at
+          ? new Date(repo.updated_at).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric"
+            })
+          : "Unknown";
+
+        return `
+          <article class="github-card">
+            <h3>${escapeHtml(repo.name)}</h3>
+            <p>${escapeHtml(repo.description || "No description available.")}</p>
+            <div class="github-meta">
+              <span><i class="lang-dot" style="background:${color}"></i>${escapeHtml(language)}</span>
+              <span>★ ${Number(repo.stargazers_count || 0)}</span>
+              <span>⑂ ${Number(repo.forks_count || 0)}</span>
+              <span>${escapeHtml(updated)}</span>
+            </div>
+            <a class="text-link" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">View Repo</a>
+          </article>
+        `;
+      })
+      .join("");
+
+    if (status) {
+      if (note) {
+        status.hidden = false;
+        status.textContent = note;
+      } else {
+        status.hidden = true;
+        status.textContent = "";
+      }
+    }
+  }
+
+  async function initGitHub() {
+    const cached = readCache();
+    if (cached) {
+      renderRepos(cached);
+    }
+
+    try {
+      const response = await fetch(GITHUB_API, {
+        headers: { Accept: "application/vnd.github+json" }
+      });
+
+      if (!response.ok) {
+        throw new Error(`GitHub API ${response.status}`);
+      }
+
+      const data = await response.json();
+      writeCache(data);
+      renderRepos(data);
+    } catch (_) {
+      if (cached) {
+        renderRepos(cached, "Showing cached repositories. GitHub API is temporarily unavailable.");
+      } else {
+        renderRepos(FALLBACK_REPOS, "Showing verified fallback repositories. GitHub API is temporarily unavailable.");
+      }
+    }
+  }
+
+  function initMagnetic() {
+    if (reduceMotion || !canHover) return;
+
+    $$(".magnetic").forEach((el) => {
+      el.addEventListener("mousemove", (event) => {
+        const rect = el.getBoundingClientRect();
+        const x = event.clientX - rect.left - rect.width / 2;
+        const y = event.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px)`;
+      });
+
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "";
+      });
+    });
+  }
+
+  function boot() {
+    setYear();
+    initTheme();
+    initNavigation();
+    initReveals();
+    initFilters();
+    initModal();
+    initCopyEmail();
+    initContactForm();
+    initGitHub();
+    initMagnetic();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

@@ -1,0 +1,18 @@
+{
+  "name": "Minusha Nimsara | Software Engineer",
+  "short_name": "Minusha Nimsara",
+  "description": "Software Engineer portfolio — full-stack, mobile, and REST API development.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090B",
+  "theme_color": "#08090B",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

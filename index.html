@@ -1,511 +1,595 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Minusha Nimsara - Software Engineer specializing in Full-Stack Development, Mobile Applications, and AI Technologies.">
-    <title>Minusha Nimsara | Software Engineer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minusha Nimsara | Software Engineer & Full-Stack Developer</title>
+  <meta name="description" content="Software Engineering graduate specializing in full-stack development, Android applications, and REST API solutions. Based in Ratnapura, Sri Lanka.">
+  <meta name="author" content="Minusha Nimsara">
+  <meta name="theme-color" content="#08090B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://minushanimsara.github.io/Professional_Portfolio-2025/">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minushanimsara.github.io/Professional_Portfolio-2025/">
+  <meta property="og:title" content="Minusha Nimsara | Software Engineer & Full-Stack Developer">
+  <meta property="og:description" content="Software Engineering graduate specializing in full-stack development, Android applications, and REST API solutions.">
+  <meta property="og:image" content="https://minushanimsara.github.io/Professional_Portfolio-2025/assets/images/profile.jpg">
+  <meta property="og:locale" content="en_US">
 
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Minusha Nimsara | Software Engineer & Full-Stack Developer">
+  <meta name="twitter:description" content="Software Engineering graduate specializing in full-stack development, Android applications, and REST API solutions.">
+  <meta name="twitter:image" content="https://minushanimsara.github.io/Professional_Portfolio-2025/assets/images/profile.jpg">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Minusha Nimsara",
+    "jobTitle": "Software Engineer",
+    "url": "https://minushanimsara.github.io/Professional_Portfolio-2025/",
+    "email": "mailto:minushanimsara37@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ratnapura",
+      "addressCountry": "LK"
+    },
+    "sameAs": [
+      "https://github.com/MinushaNimsara",
+      "https://www.linkedin.com/in/minushanimsara"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Cardiff Metropolitan University"
+    }
+  }
+  </script>
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
-    <!-- Preloader -->
-    <div class="preloader" id="preloader">
-        <div class="preloader-inner">
-            <span class="preloader-text">MN</span>
-            <div class="preloader-bar"><div class="preloader-fill"></div></div>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow-a"></div>
+    <div class="ambient-glow ambient-glow-b"></div>
+  </div>
+
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home" aria-label="Minusha Nimsara home">
+        <span class="nav-mark">MN</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a class="nav-link" href="#home" data-section="home">Home</a>
+        <a class="nav-link" href="#about" data-section="about">About</a>
+        <a class="nav-link" href="#experience" data-section="experience">Experience</a>
+        <a class="nav-link" href="#projects" data-section="projects">Projects</a>
+        <a class="nav-link" href="#skills" data-section="skills">Skills</a>
+        <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 7 7 0 0 0 20 13.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn-nav magnetic" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf">Download CV</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-outline" id="cursorOutline"></div>
-
-    <!-- Grain Overlay -->
-    <div class="grain-overlay"></div>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#home" class="logo">
-                <span class="logo-highlight">M</span>N<span class="logo-dot">.</span>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker reveal" data-reveal>Hello, I'm</p>
+          <h1 class="hero-title reveal" data-reveal id="hero-heading">
+            <span class="hero-name">Minusha Nimsara.</span>
+          </h1>
+          <p class="hero-headline reveal" data-reveal>Building software that makes a difference.</p>
+          <p class="hero-lead reveal" data-reveal>
+            Software Engineering graduate specializing in full-stack development, mobile applications, and reliable, user-focused software solutions.
+          </p>
+          <div class="hero-cta reveal" data-reveal>
+            <a class="btn btn-primary magnetic" href="#projects">
+              <span>Explore My Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#github" class="nav-link">GitHub</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+            <a class="btn btn-secondary magnetic" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf">Download CV</a>
+          </div>
+          <div class="hero-social reveal" data-reveal>
+            <a class="social-link" href="https://github.com/MinushaNimsara" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .26.18.59.69.48A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/minushanimsara" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22 0H2C.9 0 0 .9 0 2v20c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2Z"/></svg>
+            </a>
+            <a class="social-link" href="mailto:minushanimsara37@gmail.com" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" data-reveal>
+          <div class="portrait-frame">
+            <img src="assets/images/profile.jpg" alt="Portrait of Minusha Nimsara" width="432" height="592" decoding="async" fetchpriority="high">
+          </div>
+          <div class="portrait-meta">
+            <span class="mono">Software Engineer</span>
+            <span>Ratnapura, Sri Lanka</span>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about section">
+        <span>Scroll</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading reveal" data-reveal>
+          <p class="section-eyebrow mono">01 — About</p>
+          <h2 id="about-title">Engineer first. Builder always.</h2>
+        </div>
+        <div class="about-layout">
+          <div class="about-copy reveal" data-reveal>
+            <p>
+              I am a Software Engineering graduate with hands-on experience in full-stack web development, Android application development, and REST API integration.
+            </p>
+            <p>
+              My experience includes software development, testing, database maintenance, and technical support through an industry internship. I am passionate about building reliable, scalable, and user-focused software solutions that solve real-world problems.
+            </p>
+            <p>
+              I enjoy exploring emerging technologies, improving my engineering skills, and transforming ideas into practical digital products.
+            </p>
+          </div>
+          <aside class="about-aside reveal" data-reveal>
+            <div class="info-stack">
+              <div class="info-row">
+                <span class="mono">Location</span>
+                <strong>Ratnapura, Sri Lanka</strong>
+              </div>
+              <div class="info-row">
+                <span class="mono">Focus</span>
+                <strong>Full-Stack · Mobile · APIs</strong>
+              </div>
+              <div class="info-row">
+                <span class="mono">Education</span>
+                <strong>BSc (Hons) Software Engineering</strong>
+              </div>
+              <div class="info-row">
+                <span class="mono">Languages</span>
+                <strong>Sinhala · English · Tamil</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-heading reveal" data-reveal>
+          <p class="section-eyebrow mono">02 — Experience</p>
+          <h2 id="experience-title">Professional experience</h2>
+          <p class="section-lead">Industry internship focused on development, testing, and technical support.</p>
+        </div>
+        <ol class="timeline">
+          <li class="timeline-item reveal" data-reveal>
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <article class="timeline-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>IT Intern</h3>
+                  <p class="timeline-org">Rich Light Apparels (Pvt) Ltd</p>
+                </div>
+                <p class="timeline-date mono">Dec 2025 – Jun 2026</p>
+              </div>
+              <ul class="timeline-list">
+                <li>Supported software development and testing.</li>
+                <li>Assisted with database maintenance and updates.</li>
+                <li>Prepared technical documentation.</li>
+                <li>Troubleshot staff hardware and software issues.</li>
+                <li>Assisted with network administration and technical support.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading reveal" data-reveal>
+          <p class="section-eyebrow mono">03 — Projects</p>
+          <h2 id="projects-title">Featured work</h2>
+          <p class="section-lead">Selected systems spanning web, Android, and API-driven applications.</p>
+        </div>
+
+        <div class="filter-bar reveal" data-reveal role="tablist" aria-label="Project filters">
+          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+          <button class="filter-btn" type="button" data-filter="web" role="tab" aria-selected="false">Web Applications</button>
+          <button class="filter-btn" type="button" data-filter="mobile" role="tab" aria-selected="false">Mobile Applications</button>
+          <button class="filter-btn" type="button" data-filter="management" role="tab" aria-selected="false">Management Systems</button>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+          <article class="project-feature reveal" data-reveal data-categories="web management" data-project="stock-tracker">
+            <button class="project-media project-media-stock" type="button" data-open-project="stock-tracker" aria-label="Open Stock Tracker details">
+              <div class="project-media-inner">
+                <span class="project-index mono">01</span>
+                <span class="project-media-label">Inventory · REST API</span>
+                <div class="project-media-window" aria-hidden="true">
+                  <div class="fake-chrome"><span></span><span></span><span></span></div>
+                  <div class="fake-body">
+                    <div class="fake-sidebar"></div>
+                    <div class="fake-main">
+                      <div class="fake-bar"></div>
+                      <div class="fake-rows"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Web Application</span>
+                <span class="pill">Management System</span>
+              </div>
+              <h3>Stock Tracker</h3>
+              <p>Inventory management interface and REST API for tracking department-level A4 paper usage, including administrator-only editing and monthly CSV reports packaged as ZIP files.</p>
+              <ul class="tech-list" aria-label="Technologies">
+                <li>React</li><li>FastAPI</li>
+              </ul>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-open-project="stock-tracker">Case study</button>
+                <a class="text-link" href="https://github.com/MinushaNimsara/stock-tracker" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-feature reveal" data-reveal data-categories="mobile" data-project="lifemate">
+            <button class="project-media project-media-life" type="button" data-open-project="lifemate" aria-label="Open LifeMate details">
+              <div class="project-media-inner">
+                <span class="project-index mono">02</span>
+                <span class="project-media-label">Android · Local-first</span>
+                <div class="project-phone" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="phone-screen">
+                    <div class="phone-card"></div>
+                    <div class="phone-card short"></div>
+                    <div class="phone-card"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Mobile Application</span>
+              </div>
+              <h3>LifeMate</h3>
+              <p>An Android task management and mood journaling application with local data persistence and reactive task updates using Kotlin Flow.</p>
+              <ul class="tech-list" aria-label="Technologies">
+                <li>Kotlin</li><li>Jetpack Compose</li><li>Room</li>
+              </ul>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-open-project="lifemate">Case study</button>
+                <a class="text-link" href="https://github.com/MinushaNimsara/LifeMate_ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-feature reveal" data-reveal data-categories="web management" data-project="megacitycab">
+            <button class="project-media project-media-cab" type="button" data-open-project="megacitycab" aria-label="Open MegaCityCab details">
+              <div class="project-media-inner">
+                <span class="project-index mono">03</span>
+                <span class="project-media-label">Reservations · Payments</span>
+                <div class="project-media-window" aria-hidden="true">
+                  <div class="fake-chrome"><span></span><span></span><span></span></div>
+                  <div class="fake-map">
+                    <div class="pin"></div>
+                    <div class="route"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Web Application</span>
+                <span class="pill">Management System</span>
+              </div>
+              <h3>MegaCityCab</h3>
+              <p>A vehicle reservation system featuring booking management, tracking, and payment functionality.</p>
+              <ul class="tech-list" aria-label="Technologies">
+                <li>Java</li><li>Spring Boot</li><li>MySQL</li>
+              </ul>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-open-project="megacitycab">Case study</button>
+                <a class="text-link" href="https://github.com/MinushaNimsara/MegaCityCabSystem" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-feature reveal" data-reveal data-categories="web management" data-project="safari">
+            <button class="project-media project-media-safari" type="button" data-open-project="safari" aria-label="Open The Safari Beyond details">
+              <div class="project-media-inner">
+                <span class="project-index mono">04</span>
+                <span class="project-media-label">Travel · Booking</span>
+                <div class="project-media-window landscape" aria-hidden="true">
+                  <div class="fake-chrome"><span></span><span></span><span></span></div>
+                  <div class="fake-hero-band"></div>
+                  <div class="fake-cards"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </button>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="pill">Web Application</span>
+              </div>
+              <h3>The Safari Beyond</h3>
+              <p>A travel and safari reservation website with a user-facing booking interface and payment integration.</p>
+              <ul class="tech-list" aria-label="Technologies">
+                <li>PHP</li><li>JavaScript</li><li>MySQL</li>
+              </ul>
+              <div class="project-actions">
+                <button class="text-link" type="button" data-open-project="safari">Case study</button>
+                <a class="text-link" href="https://github.com/MinushaNimsara/The-Safari-Beyond-Website" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="archive reveal" data-reveal>
+          <div class="archive-head">
+            <h3>Project archive</h3>
+            <p>Additional verified repositories from coursework and personal development.</p>
+          </div>
+          <ul class="archive-list">
+            <li>
+              <div>
+                <h4>TechFix Computer Shop</h4>
+                <p>Inventory and sales management for a computer shop.</p>
+              </div>
+              <div class="archive-meta">
+                <span class="pill">Java</span><span class="pill">JavaFX</span><span class="pill">MySQL</span>
+                <a href="https://github.com/MinushaNimsara/TechFix" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>Employee Management System</h4>
+                <p>Attendance, payroll, and workforce administration tooling.</p>
+              </div>
+              <div class="archive-meta">
+                <span class="pill">Java</span><span class="pill">MySQL</span>
+                <a href="https://github.com/MinushaNimsara/Emplloyee-management-system" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>The Gallery Cafe</h4>
+                <p>Restaurant management website and related tooling.</p>
+              </div>
+              <div class="archive-meta">
+                <span class="pill">Web</span>
+                <a href="https://github.com/MinushaNimsara/The-Gallery-Cafe-Website" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>AeroFit</h4>
+                <p>Front-end fitness product experience.</p>
+              </div>
+              <div class="archive-meta">
+                <span class="pill">JavaScript</span>
+                <a href="https://github.com/MinushaNimsara/AeroFit" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading reveal" data-reveal>
+          <p class="section-eyebrow mono">04 — Skills</p>
+          <h2 id="skills-title">Technical toolkit</h2>
+          <p class="section-lead">Technologies used across shipped projects and professional work — no fabricated proficiency percentages.</p>
+        </div>
+        <div class="bento">
+          <article class="bento-card bento-wide reveal" data-reveal>
+            <h3>Programming Languages</h3>
+            <ul class="skill-chips">
+              <li>Python</li><li>Java</li><li>Kotlin</li><li>JavaScript</li><li>PHP</li><li>HTML</li><li>CSS</li>
             </ul>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <i class="fas fa-sun" id="themeIcon"></i>
-                </button>
-                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+          </article>
+          <article class="bento-card reveal" data-reveal>
+            <h3>Frameworks & Libraries</h3>
+            <ul class="skill-chips">
+              <li>React</li><li>FastAPI</li><li>Spring Boot</li><li>Jetpack Compose</li><li>Room</li><li>Hilt</li>
+            </ul>
+          </article>
+          <article class="bento-card reveal" data-reveal>
+            <h3>Databases</h3>
+            <ul class="skill-chips">
+              <li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>Firebase</li>
+            </ul>
+          </article>
+          <article class="bento-card bento-wide reveal" data-reveal>
+            <h3>Tools & Engineering Practices</h3>
+            <ul class="skill-chips">
+              <li>Git</li><li>GitHub</li><li>Android Studio</li><li>REST APIs</li><li>Software Testing</li>
+            </ul>
+          </article>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-bg-glow"></div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="hero-greeting reveal-up">Hello, I'm</p>
-                    <h1 class="hero-name">
-                        <span class="name-line reveal-up">Minusha</span>
-                        <span class="name-line reveal-up">Nimsara</span>
-                    </h1>
-                    <h2 class="hero-role"><span id="typed-text"></span></h2>
-                    <p class="hero-desc reveal-up">
-                        Passionate about creating innovative software solutions with expertise in
-                        Full-Stack Development, Mobile Applications, and AI Technologies.
-                    </p>
-                    <div class="hero-cta reveal-up">
-                        <a href="#contact" class="btn btn-primary magnetic">
-                            <span>Get In Touch</span>
-                            <i class="fas fa-arrow-right"></i>
-                        </a>
-                        <a href="#projects" class="btn btn-ghost magnetic">
-                            <span>View Projects</span>
-                        </a>
-                    </div>
-                    <div class="hero-socials reveal-up">
-                        <a href="https://github.com/MinushaNimsara" target="_blank" class="social-icon magnetic" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/minushanimsara" target="_blank" class="social-icon magnetic" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:minushanimsara37@gmail.com" class="social-icon magnetic" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="hero-image-wrapper reveal-up">
-                    <div class="hero-image-container">
-                        <img src="profile.jpg" alt="Minusha Nimsara" class="hero-img">
-                        <div class="hero-image-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <a href="#about" class="scroll-indicator" aria-label="Scroll down">
-            <span class="scroll-text">Scroll</span>
-            <span class="scroll-line"></span>
-        </a>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <h2 class="section-title reveal-up">About <span class="gradient-text">Me</span></h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="reveal-up">
-                        I'm a passionate Software Engineer currently pursuing my BSc (Hons) in Software Engineering
-                        at ICBT Campus, Colombo. With a strong foundation in both frontend and backend development,
-                        I specialize in creating efficient, scalable, and user-friendly applications.
-                    </p>
-                    <p class="reveal-up">
-                        My journey in software development has equipped me with expertise in multiple programming
-                        languages and frameworks. I'm particularly interested in AI technologies, mobile app
-                        development, and building robust web applications that solve real-world problems.
-                    </p>
-                    <p class="reveal-up">
-                        When I'm not coding, you can find me playing rugby, swimming, or contributing to
-                        community service initiatives. I believe in continuous learning and staying updated
-                        with the latest technology trends.
-                    </p>
-                    <div class="about-info">
-                        <div class="info-pill reveal-up"><i class="fas fa-map-marker-alt"></i><span>Ratnapura, Sri Lanka</span></div>
-                        <div class="info-pill reveal-up"><i class="fas fa-graduation-cap"></i><span>BSc (Hons) Software Engineering</span></div>
-                        <div class="info-pill reveal-up"><i class="fas fa-briefcase"></i><span>Software Engineer</span></div>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat-card reveal-up">
-                        <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
-                        <h3 class="counter" data-target="7">0</h3>
-                        <p>Projects Completed</p>
-                    </div>
-                    <div class="stat-card reveal-up">
-                        <div class="stat-icon"><i class="fas fa-code"></i></div>
-                        <h3 class="counter" data-target="10">0</h3>
-                        <p>Technologies</p>
-                    </div>
-                    <div class="stat-card reveal-up">
-                        <div class="stat-icon"><i class="fas fa-database"></i></div>
-                        <h3 class="counter" data-target="5">0</h3>
-                        <p>Database Systems</p>
-                    </div>
-                </div>
-            </div>
+    <section class="section education" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-heading reveal" data-reveal>
+          <p class="section-eyebrow mono">05 — Education</p>
+          <h2 id="education-title">Academic background</h2>
         </div>
+        <div class="edu-grid">
+          <article class="edu-card reveal" data-reveal>
+            <p class="edu-date mono">Completed November 2025</p>
+            <h3>BSc (Hons) Software Engineering</h3>
+            <p class="edu-school">Cardiff Metropolitan University</p>
+            <p class="edu-campus">ICBT Campus, Sri Lanka</p>
+            <p class="edu-result">Second Class, Division One (2:1)</p>
+          </article>
+          <article class="edu-card reveal" data-reveal>
+            <p class="edu-date mono">Completed November 2024</p>
+            <h3>Higher Diploma in Computing and Software Engineering</h3>
+            <p class="edu-school">Cardiff Metropolitan University</p>
+            <p class="edu-campus">ICBT Campus, Sri Lanka</p>
+            <p class="edu-result">Merit</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <h2 class="section-title reveal-up">Technical <span class="gradient-text">Skills</span></h2>
-            <div class="skills-grid">
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> C++</span>
-                        <span class="skill-tag"><i class="fas fa-hashtag"></i> C#</span>
-                        <span class="skill-tag"><i class="fab fa-python"></i> Python</span>
-                        <span class="skill-tag"><i class="fab fa-js"></i> JavaScript</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-globe"></i> Web Development</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fab fa-html5"></i> HTML</span>
-                        <span class="skill-tag"><i class="fab fa-css3-alt"></i> CSS</span>
-                        <span class="skill-tag"><i class="fab fa-php"></i> PHP</span>
-                        <span class="skill-tag"><i class="fab fa-node-js"></i> Node.js</span>
-                        <span class="skill-tag"><i class="fas fa-leaf"></i> Spring Boot</span>
-                        <span class="skill-tag"><i class="fab fa-react"></i> React</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-mobile-alt"></i> Mobile Development</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-mobile"></i> Flutter</span>
-                        <span class="skill-tag"><i class="fab fa-android"></i> Android Studio</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-database"></i> Databases</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-database"></i> MySQL</span>
-                        <span class="skill-tag"><i class="fas fa-fire"></i> Firebase</span>
-                        <span class="skill-tag"><i class="fas fa-database"></i> PostgreSQL</span>
-                        <span class="skill-tag"><i class="fas fa-leaf"></i> MongoDB</span>
-                        <span class="skill-tag"><i class="fas fa-database"></i> SQLite</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-tools"></i> Tools &amp; IDEs</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-code"></i> Visual Studio</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> IntelliJ</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> NetBeans</span>
-                        <span class="skill-tag"><i class="fab fa-git-alt"></i> Git</span>
-                        <span class="skill-tag"><i class="fas fa-server"></i> VMware</span>
-                        <span class="skill-tag"><i class="fas fa-code"></i> VS Code</span>
-                        <span class="skill-tag"><i class="fas fa-map-marked-alt"></i> QGIS</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal-up">
-                    <h3><i class="fas fa-language"></i> Languages</h3>
-                    <div class="skill-items">
-                        <span class="skill-tag"><i class="fas fa-globe"></i> English - Fluent</span>
-                        <span class="skill-tag"><i class="fas fa-flag"></i> Sinhala - Native</span>
-                        <span class="skill-tag"><i class="fas fa-globe-asia"></i> Tamil - Basic</span>
-                    </div>
-                </div>
-            </div>
+    <section class="section github" id="github" aria-labelledby="github-title">
+      <div class="container">
+        <div class="section-heading split reveal" data-reveal>
+          <div>
+            <p class="section-eyebrow mono">06 — GitHub</p>
+            <h2 id="github-title">Public repositories</h2>
+            <p class="section-lead">Live data from the GitHub API with a local cache and static fallback.</p>
+          </div>
+          <a class="btn btn-secondary magnetic" href="https://github.com/MinushaNimsara" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
         </div>
+        <div class="github-grid" id="githubGrid" aria-live="polite">
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+        </div>
+        <p class="github-status" id="githubStatus" hidden></p>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <h2 class="section-title reveal-up">Featured <span class="gradient-text">Projects</span></h2>
-            <div class="projects-grid">
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project1.jpg" alt="Safari Beyond Website">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/The-Safari-Beyond-Website" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Web Application</span>
-                        <h3>The Safari Beyond Website</h3>
-                        <p>A comprehensive travel and safari booking platform with user-friendly interface and secure payment integration.</p>
-                        <div class="project-tech">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project2.jpg" alt="MegaCityCab">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/MegaCityCabSystem" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Web Application</span>
-                        <h3>MegaCityCab - Vehicle Booking System</h3>
-                        <p>Full-stack vehicle booking system with real-time tracking, booking management, and payment processing.</p>
-                        <div class="project-tech">
-                            <span>Java</span><span>MySQL</span><span>Spring Boot</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project3.jpg" alt="LifeMate">
-                        <div class="project-overlay">
-                            <a href="https://drive.google.com/file/d/1Sar3tX-AV1US-8qaNEOvRPNKkIdXJuxC/view?usp=drivesdk" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/LifeMate_ai" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Final Year Project</span>
-                        <h3>LifeMate - AI Life Assistance</h3>
-                        <p>AI-powered life assistance Android application with smart recommendations and task management features.</p>
-                        <div class="project-tech">
-                            <span>Android Studio</span><span>Firebase</span><span>AI</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project4.jpg" alt="Employee Management">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/Emplloyee-management-system" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Enterprise</span>
-                        <h3>Employee Management System</h3>
-                        <p>Comprehensive employee management system with attendance tracking, payroll, and performance monitoring.</p>
-                        <div class="project-tech">
-                            <span>Java</span><span>MySQL</span><span>JavaEE</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project5.jpg" alt="AI Humanizer">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/AI_Humanizer" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">AI Project</span>
-                        <h3>AI Humanizer &amp; Detect AI Reduction</h3>
-                        <p>Advanced AI-powered tool to humanize AI-generated content and reduce AI detection scores.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>JavaScript</span><span>MySQL</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card reveal-up">
-                    <div class="project-image">
-                        <img src="project6.jpg" alt="TechFix">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/MinushaNimsara/TechFix" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-badge">Management System</span>
-                        <h3>TechFix Computer Shop</h3>
-                        <p>Comprehensive inventory management system for computer shop with stock tracking, sales management, and automated reporting.</p>
-                        <div class="project-tech">
-                            <span>Java</span><span>MySQL</span><span>JavaFX</span>
-                        </div>
-                    </div>
-                </div>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal" data-reveal>
+          <p class="section-eyebrow mono">07 — Contact</p>
+          <h2 id="contact-title">Let's build something meaningful.</h2>
+          <p class="section-lead">Have an opportunity, project, or idea in mind? I'd love to hear from you.</p>
+          <div class="contact-channels">
+            <div class="channel">
+              <span class="mono">Email</span>
+              <div class="channel-row">
+                <a href="mailto:minushanimsara37@gmail.com">minushanimsara37@gmail.com</a>
+                <button class="copy-btn" type="button" data-copy="minushanimsara37@gmail.com" aria-label="Copy email address">Copy</button>
+              </div>
             </div>
+            <div class="channel">
+              <span class="mono">GitHub</span>
+              <a href="https://github.com/MinushaNimsara" target="_blank" rel="noopener noreferrer">github.com/MinushaNimsara</a>
+            </div>
+            <div class="channel">
+              <span class="mono">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/minushanimsara" target="_blank" rel="noopener noreferrer">linkedin.com/in/minushanimsara</a>
+            </div>
+            <div class="channel">
+              <span class="mono">CV</span>
+              <div class="channel-row">
+                <a href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
+                <a href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf">Download</a>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <form class="contact-form reveal" data-reveal id="contactForm" action="https://formspree.io/f/mrbegglp" method="POST" novalidate>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" id="name" autocomplete="name" required maxlength="100" placeholder="Your name">
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" id="email" autocomplete="email" required maxlength="120" placeholder="you@example.com">
+            </label>
+          </div>
+          <label>
+            <span>Subject</span>
+            <input type="text" name="subject" id="subject" required maxlength="140" placeholder="How can I help?">
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" id="message" rows="6" required maxlength="4000" placeholder="Tell me about the opportunity or project."></textarea>
+          </label>
+          <button class="btn btn-primary magnetic" type="submit" id="submitBtn">
+            <span class="btn-label">Send Message</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
+  </main>
 
-    <!-- GitHub Repositories Section -->
-    <section id="github" class="section github-repos">
-        <div class="container">
-            <h2 class="section-title reveal-up">GitHub <span class="gradient-text">Repositories</span></h2>
-            <p class="section-subtitle reveal-up">Live from my GitHub — explore my open source projects</p>
-            <div class="github-header reveal-up">
-                <a href="https://github.com/MinushaNimsara" target="_blank" class="btn btn-ghost magnetic">
-                    <i class="fab fa-github"></i> <span>View Full Profile</span>
-                </a>
-            </div>
-            <div class="github-grid" id="githubGrid">
-                <div class="github-loading" id="githubLoading">
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                </div>
-            </div>
-            <div class="github-error" id="githubError" style="display:none;">
-                <i class="fas fa-exclamation-circle"></i>
-                <p>Unable to load repositories.</p>
-                <a href="https://github.com/MinushaNimsara" target="_blank" class="btn btn-ghost">
-                    <i class="fab fa-github"></i> <span>Visit GitHub</span>
-                </a>
-            </div>
-        </div>
-    </section>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="nav-mark">MN</p>
+        <p>Minusha Nimsara — Software Engineer</p>
+      </div>
+      <p class="footer-note">Designed and built with intention. No fabricated metrics.</p>
+      <p class="mono">&copy; <span id="currentYear"></span> Minusha Nimsara</p>
+    </div>
+  </footer>
 
-    <!-- Education Section -->
-    <section id="education" class="section education">
-        <div class="container">
-            <h2 class="section-title reveal-up">My <span class="gradient-text">Education</span></h2>
-            <div class="timeline">
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024 - 2026 (Expected)</span>
-                        <h3>BSc (Hons) Software Engineering</h3>
-                        <h4>ICBT Campus - Colombo</h4>
-                        <p>Currently pursuing degree with focus on software development, algorithms, and system design.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2024</span>
-                        <h3>Higher Diploma in Computing and Software Engineering</h3>
-                        <h4>ICBT Campus - Colombo</h4>
-                        <p>Completed with expertise in programming fundamentals and software development practices.</p>
-                    </div>
-                </div>
-                <div class="timeline-item reveal-up">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date">2019 - 2022</span>
-                        <h3>G.C.E O/L and A/L Examination</h3>
-                        <h4>Bandaranayake College - Gampaha</h4>
-                        <p>Completed secondary education with focus on science and mathematics.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <h2 class="section-title reveal-up">Get In <span class="gradient-text">Touch</span></h2>
-            <p class="section-subtitle reveal-up">Have a project in mind? Let's work together!</p>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-intro reveal-up">
-                        <h3>Let's work together</h3>
-                        <p>Got a project in mind or just want to chat? Feel free to reach out. I'm always open to new opportunities and collaborations.</p>
-                    </div>
-                    <div class="contact-details">
-                        <div class="contact-card reveal-up">
-                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                            <div><h4>Phone</h4><p>+94 70 144 9952</p></div>
-                        </div>
-                        <div class="contact-card reveal-up">
-                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                            <div><h4>Email</h4><p>minushanimsara37@gmail.com</p></div>
-                        </div>
-                        <div class="contact-card reveal-up">
-                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                            <div><h4>Location</h4><p>Kambadola, Dela, Ratnapura</p></div>
-                        </div>
-                    </div>
-                    <div class="contact-socials reveal-up">
-                        <a href="https://linkedin.com/in/minushanimsara" target="_blank" class="social-link magnetic"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/MinushaNimsara" target="_blank" class="social-link magnetic"><i class="fab fa-github"></i></a>
-                        <a href="mailto:minushanimsara37@gmail.com" class="social-link magnetic"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="contact-form-wrapper reveal-up">
-                    <form action="https://formspree.io/f/mrbegglp" method="POST" class="contact-form" id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" name="name" class="form-input" placeholder="Full Name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Your Email</label>
-                                <input type="email" id="email" name="email" class="form-input" placeholder="your.email@gmail.com" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" class="form-input" placeholder="Project Subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" class="form-input" placeholder="Tell me about your project..." rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary submit-btn magnetic">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                        <div class="form-status" id="formStatus"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div class="modal" id="projectModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close project details">&times;</button>
+      <p class="modal-kicker mono" id="modalKicker"></p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalSummary"></p>
+      <ul class="tech-list" id="modalTech"></ul>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3 class="gradient-text">Minusha Nimsara</h3>
-                    <p>Software Engineer passionate about creating innovative solutions.</p>
-                    <div class="footer-social">
-                        <a href="https://github.com/MinushaNimsara" target="_blank"><i class="fab fa-github"></i></a>
-                        <a href="https://linkedin.com/in/minushanimsara" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:minushanimsara37@gmail.com"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Interests</h4>
-                    <ul>
-                        <li>Software Development</li>
-                        <li>AI Technologies</li>
-                        <li>Mobile Apps</li>
-                        <li>Community Service</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear"></span> Minusha Nimsara. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top -->
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
