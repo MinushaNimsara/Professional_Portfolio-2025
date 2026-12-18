@@ -1852,7 +1852,8 @@ body.menu-open {
   }
 
   .btn-nav {
-    display: none;
+    min-width: 40px;
+    padding: 0.45rem 0.65rem;
   }
 }
 
