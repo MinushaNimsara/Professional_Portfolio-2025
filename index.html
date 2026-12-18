@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218b">
+  <link rel="stylesheet" href="styles.css?v=20261218i">
 
   <script type="application/ld+json">
   {
@@ -81,7 +81,7 @@
     <div class="ambient-glow ambient-glow-b"></div>
   </div>
 
-  <header class="nav" id="navbar">
+  <header class="nav" id="navbar" data-hero="nav">
     <div class="nav-inner">
       <a class="nav-brand" href="#home" aria-label="Minusha Nimsara home">
         <span class="nav-mark">MN</span>
@@ -99,7 +99,7 @@
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 7 7 0 0 0 20 13.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </button>
-        <a class="btn btn-nav magnetic" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf">
+        <a class="btn btn-nav magnetic cv-action" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf" hidden aria-hidden="true" data-cv-slot="nav">
           <span class="btn-nav-full">Download CV</span>
           <span class="btn-nav-short">CV</span>
         </a>
@@ -110,26 +110,34 @@
     </div>
   </header>
 
+  <div id="smooth-wrapper">
+  <div id="smooth-content">
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-kicker reveal" data-reveal>Hello, I'm</p>
-          <h1 class="hero-title reveal" data-reveal id="hero-heading">
-            <span class="hero-name">Minusha Nimsara.</span>
+          <p class="hero-kicker" data-hero="kicker">Hello, I'm</p>
+          <h1 class="hero-title" id="hero-heading">
+            <span class="hero-name-mask">
+              <span class="hero-name" data-hero="name">Minusha Nimsara.</span>
+            </span>
           </h1>
-          <p class="hero-headline reveal" data-reveal>Building software that makes a difference.</p>
-          <p class="hero-lead reveal" data-reveal>
+          <p class="hero-role" data-hero="role">
+            <span class="sr-only">Software Engineer, Full-Stack Developer, Mobile App Developer, Web Developer, and Tech Enthusiast.</span>
+            <span class="hero-role-text" aria-hidden="true" data-typewriter='["Software Engineer","Full-Stack Developer","Mobile App Developer","Web Developer","Tech Enthusiast"]'>Software Engineer</span><span class="hero-role-cursor" aria-hidden="true"></span>
+          </p>
+          <p class="hero-headline" data-hero="headline">Building software that makes a difference.</p>
+          <p class="hero-lead" data-hero="lead">
             Software Engineering graduate specializing in full-stack development, mobile applications, and reliable, user-focused software solutions.
           </p>
-          <div class="hero-cta reveal" data-reveal>
+          <div class="hero-cta" data-hero="cta">
             <a class="btn btn-primary magnetic" href="#projects">
               <span>Explore My Work</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-secondary magnetic" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf">Download CV</a>
+            <a class="btn btn-secondary magnetic cv-action" href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" download="Minusha_Nimsara_CV.pdf" hidden aria-hidden="true" data-cv-slot="hero">Download CV</a>
           </div>
-          <div class="hero-social reveal" data-reveal>
+          <div class="hero-social" data-hero="social">
             <a class="social-link" href="https://github.com/MinushaNimsara" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.32 2.74-1.05 2.74-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .26.18.59.69.48A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
             </a>
@@ -141,17 +149,17 @@
             </a>
           </div>
         </div>
-        <div class="hero-visual reveal" data-reveal>
-          <div class="portrait-frame">
+        <div class="hero-visual" data-hero="visual">
+          <div class="portrait-frame" data-parallax="hero-image">
             <img src="assets/images/profile.jpg" alt="Portrait of Minusha Nimsara" width="432" height="592" decoding="async" fetchpriority="high">
           </div>
-          <div class="portrait-meta">
+          <div class="portrait-meta" data-hero="meta">
             <span class="mono">Software Engineer</span>
             <span>Ratnapura, Sri Lanka</span>
           </div>
         </div>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to about section">
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about section" data-hero="scroll">
         <span>Scroll</span>
         <span class="scroll-line" aria-hidden="true"></span>
       </a>
@@ -206,8 +214,9 @@
           <h2 id="experience-title">Professional experience</h2>
           <p class="section-lead">Industry internship focused on development, testing, and technical support.</p>
         </div>
-        <ol class="timeline">
+        <ol class="timeline" data-animate="timeline">
           <li class="timeline-item reveal" data-reveal>
+            <div class="timeline-progress" aria-hidden="true"></div>
             <div class="timeline-marker" aria-hidden="true"></div>
             <article class="timeline-card">
               <div class="timeline-top">
@@ -235,7 +244,7 @@
         <div class="section-heading reveal" data-reveal>
           <p class="section-eyebrow mono">03 — Projects</p>
           <h2 id="projects-title">Featured work</h2>
-          <p class="section-lead">Selected systems spanning web, Android, and API-driven applications.</p>
+          <p class="section-lead">Selected work across web applications, Android, and API-driven systems.</p>
         </div>
 
         <div class="filter-bar reveal" data-reveal role="tablist" aria-label="Project filters">
@@ -374,7 +383,7 @@
         <div class="archive reveal" data-reveal>
           <div class="archive-head">
             <h3>Project archive</h3>
-            <p>Additional verified repositories from coursework and personal development.</p>
+            <p>Additional projects from coursework and personal development.</p>
           </div>
           <ul class="archive-list">
             <li>
@@ -427,7 +436,7 @@
         <div class="section-heading reveal" data-reveal>
           <p class="section-eyebrow mono">04 — Skills</p>
           <h2 id="skills-title">Technical toolkit</h2>
-          <p class="section-lead">Technologies used across shipped projects and professional work — no fabricated proficiency percentages.</p>
+          <p class="section-lead">Languages, frameworks, and tools I use to design, build, and ship software.</p>
         </div>
         <div class="bento">
           <article class="bento-card bento-wide reveal" data-reveal>
@@ -489,7 +498,7 @@
           <div>
             <p class="section-eyebrow mono">06 — GitHub</p>
             <h2 id="github-title">Public repositories</h2>
-            <p class="section-lead">Live data from the GitHub API with a local cache and static fallback.</p>
+            <p class="section-lead">Selected public repositories from my GitHub profile.</p>
           </div>
           <a class="btn btn-secondary magnetic" href="https://github.com/MinushaNimsara" target="_blank" rel="noopener noreferrer">View GitHub Profile</a>
         </div>
@@ -527,7 +536,7 @@
               <span class="mono">LinkedIn</span>
               <a href="https://www.linkedin.com/in/minushanimsara" target="_blank" rel="noopener noreferrer">linkedin.com/in/minushanimsara</a>
             </div>
-            <div class="channel">
+            <div class="channel cv-action" hidden aria-hidden="true" data-cv-slot="contact">
               <span class="mono">CV</span>
               <div class="channel-row">
                 <a href="assets/cv/Minusha_Nimsara_Modern_CV.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
@@ -566,16 +575,18 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" data-animate="footer">
     <div class="container footer-inner">
       <div>
         <p class="nav-mark">MN</p>
         <p>Minusha Nimsara — Software Engineer</p>
       </div>
-      <p class="footer-note">Designed and built with intention. No fabricated metrics.</p>
+      <p class="footer-note">Software Engineer based in Ratnapura, Sri Lanka.</p>
       <p class="mono">&copy; <span id="currentYear"></span> Minusha Nimsara</p>
     </div>
   </footer>
+  </div><!-- #smooth-content -->
+  </div><!-- #smooth-wrapper -->
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -594,6 +605,11 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261218b" defer></script>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/animations.js?v=20261218i" defer></script>
+  <script src="script.js?v=20261218i" defer></script>
 </body>
 </html>

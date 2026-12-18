@@ -6,6 +6,8 @@
   const CACHE_KEY = "mn_github_repos_v1";
   const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
   const EMAIL = "minushanimsara37@gmail.com";
+  // Flip to true when the final CV PDF is ready to publish.
+  const CV_READY = false;
 
   const FALLBACK_REPOS = [
     {
@@ -133,7 +135,6 @@
   };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -150,6 +151,30 @@
   function setYear() {
     const el = $("#currentYear");
     if (el) el.textContent = String(new Date().getFullYear());
+  }
+
+  function initCvSlots() {
+    $$(".cv-action, [data-cv-slot]").forEach((el) => {
+      if (CV_READY) {
+        el.hidden = false;
+        el.removeAttribute("aria-hidden");
+      } else {
+        el.hidden = true;
+        el.setAttribute("aria-hidden", "true");
+      }
+    });
+    document.documentElement.classList.toggle("cv-ready", CV_READY);
+  }
+
+  function scrollToTarget(target, offset = 88) {
+    if (!target) return;
+    const animations = window.MNAnimations;
+    if (animations?.smoother) {
+      animations.smoother.scrollTo(target, true, `top ${offset}px`);
+      return;
+    }
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   function initTheme() {
@@ -244,7 +269,11 @@
     onScroll();
 
     scrollTop?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      if (!window.MNAnimations?.smoother) {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        window.MNAnimations.smoother.scrollTo(0, true);
+      }
     });
 
     $$('a[href^="#"]').forEach((anchor) => {
@@ -254,48 +283,13 @@
         const target = document.querySelector(href);
         if (!target) return;
         event.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - 88;
-        window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+        scrollToTarget(target, 88);
       });
     });
   }
 
-  function initReveals() {
-    const nodes = $$("[data-reveal]");
-    if (!nodes.length) return;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    nodes.forEach((node, index) => {
-      if (node.closest(".hero")) {
-        node.style.transitionDelay = `${Math.min(index * 70, 420)}ms`;
-      }
-      observer.observe(node);
-    });
-
-    // Safety: never leave content invisible
-    window.setTimeout(() => {
-      nodes.forEach((node) => node.classList.add("is-visible"));
-    }, 2500);
-  }
-
   function initFilters() {
     const buttons = $$(".filter-btn");
-    const cards = $$(".project-feature");
     if (!buttons.length) return;
 
     buttons.forEach((button) => {
@@ -307,11 +301,16 @@
           btn.setAttribute("aria-selected", String(active));
         });
 
-        cards.forEach((card) => {
-          const categories = (card.dataset.categories || "").split(/\s+/);
-          const show = filter === "all" || categories.includes(filter);
-          card.classList.toggle("is-hidden", !show);
-        });
+        if (window.MNAnimations?.filterProjects) {
+          window.MNAnimations.filterProjects(filter);
+        } else {
+          $$(".project-feature").forEach((card) => {
+            const categories = (card.dataset.categories || "").split(/\s+/);
+            const show = filter === "all" || categories.includes(filter);
+            card.classList.toggle("is-hidden", !show);
+            card.style.display = show ? "" : "none";
+          });
+        }
       });
     });
   }
@@ -330,9 +329,16 @@
     let lastFocus = null;
 
     const close = () => {
-      modal.hidden = true;
-      document.body.style.overflow = "";
-      lastFocus?.focus?.();
+      const finish = () => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        lastFocus?.focus?.();
+      };
+      if (window.MNAnimations?.animateModalClose) {
+        window.MNAnimations.animateModalClose(panel, finish);
+      } else {
+        finish();
+      }
     };
 
     const open = (id) => {
@@ -348,6 +354,7 @@
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       panel?.focus();
+      window.MNAnimations?.animateModalOpen?.(panel);
     };
 
     $$("[data-open-project]").forEach((trigger) => {
@@ -570,41 +577,32 @@
       renderRepos(data);
     } catch (_) {
       if (cached) {
-        renderRepos(cached, "Showing cached repositories. GitHub API is temporarily unavailable.");
+        renderRepos(cached, "Showing recently saved repositories. Live GitHub data is temporarily unavailable.");
       } else {
-        renderRepos(FALLBACK_REPOS, "Showing verified fallback repositories. GitHub API is temporarily unavailable.");
+        renderRepos(FALLBACK_REPOS, "Showing selected repositories. Live GitHub data is temporarily unavailable.");
       }
     }
   }
 
-  function initMagnetic() {
-    if (reduceMotion || !canHover) return;
-
-    $$(".magnetic").forEach((el) => {
-      el.addEventListener("mousemove", (event) => {
-        const rect = el.getBoundingClientRect();
-        const x = event.clientX - rect.left - rect.width / 2;
-        const y = event.clientY - rect.top - rect.height / 2;
-        el.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px)`;
-      });
-
-      el.addEventListener("mouseleave", () => {
-        el.style.transform = "";
-      });
-    });
-  }
-
-  function boot() {
+  async function boot() {
     setYear();
+    initCvSlots();
     initTheme();
     initNavigation();
-    initReveals();
     initFilters();
     initModal();
     initCopyEmail();
     initContactForm();
     initGitHub();
-    initMagnetic();
+
+    if (window.MNAnimations?.init) {
+      await window.MNAnimations.init();
+    } else {
+      document.documentElement.classList.add("motion-fallback");
+    }
+
+    // Refresh ScrollTrigger after GitHub cards render
+    window.setTimeout(() => window.MNAnimations?.refresh?.(), 600);
   }
 
   if (document.readyState === "loading") {
